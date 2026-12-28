@@ -98,7 +98,7 @@ td button:hover {text-decoration:underline}
 #report h2 {margin-top:22px}
 #report .row h2 {margin:0}
 .evaluation {padding:24px}
-dialog {border:none; width:min(94%,650px); color:var(--ink); border-radius:15px; padding:24px}
+dialog {border:none; width:min(94%,770px); color:var(--ink); border-radius:15px; padding:24px}
 dialog::backdrop {background:#101d355c}
 dialog p:last-child {margin-bottom:0}
 @media(max-width:1050px) {

@@ -115,6 +115,8 @@ function render() {
 
 async function update(cfg, tune=false) {
   if (busy) return;
+  // Disabling a fieldset clears focus. Keep keyboard controls usable after recomputing.
+  const focused = document.activeElement;
   lock(true);
   status(tune ? "Evaluating 32 settings on validation records…" : "Computing preview…",true);
   try {
@@ -137,6 +139,9 @@ async function update(cfg, tune=false) {
     return false;
   } finally {
     lock(false);
+    if (document.activeElement === document.body && $("controls").contains(focused)) {
+      focused.focus({preventScroll:true});
+    }
   }
 }
 

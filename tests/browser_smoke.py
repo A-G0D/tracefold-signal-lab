@@ -21,6 +21,12 @@ def exercise(page, url, temp):
     for chart in ("waveform", "residual", "heat"):
         canvas = page.locator("#" + chart)
         assert canvas.evaluate("el => el.toDataURL().length > 5000")
+    page.locator("#snr").press("ArrowRight")
+    expect(page.locator("#snr")).to_be_focused()
+    expect(page.locator("#db")).to_have_text("4 dB")
+    page.keyboard.press("ArrowLeft")
+    expect(page.locator("#snr")).to_be_focused()
+    expect(page.locator("#db")).to_have_text("3 dB")
     page.locator("#zoom").select_option("0.25")
     page.locator("#offset").press("End")
     expect(page.locator("#window")).to_contain_text("1.750")
