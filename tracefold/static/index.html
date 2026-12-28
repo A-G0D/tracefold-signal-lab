@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracefold · Signal workbench</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 20v-6m5 6V9m5 11V4m5 16V7"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 13h4l3-8 5 15 3-10 2 3h3"/></symbol>
+</svg>
+<header><div class="wrap mast">
+<div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Tracefold</div>
+<nav aria-label="View">
+<button id="work" aria-pressed="true"><svg><use href="#wave"/></svg>Workbench</button>
+<button id="bench" aria-pressed="false"><svg><use href="#bars"/></svg>Benchmark</button>
+</nav>
+<div class="actions">
+<button id="import"><svg><use href="#upload"/></svg>Import</button>
+<input hidden type="file" id="file" accept=".json,application/json">
+<button id="export" class="outline"><svg><use href="#download"/></svg>Export preset</button>
+</div>
+</div></header>
+<div id="status" role="status">Loading experiment…</div>
+<noscript>Enable JavaScript to run the workbench.</noscript>
+<main class="wrap" hidden>
+<aside>
+<form id="controls" class="panel">
+<fieldset>
+<div class="row"><h2><svg><use href="#sliders"/></svg>Configuration</h2><button class="icon" type="button" id="reset" title="Reset to defaults" aria-label="Reset to defaults"><svg><use href="#undo"/></svg></button></div>
+<label>Signal source<select id="signal"></select></label>
+<label>Noise model<select id="noise"></select></label>
+<label><span class="row">Input SNR <output id="db" for="snr"></output></span><input type="range" id="snr" min="-10" max="25" step="1"></label>
+<div class="row ends"><span>−10 dB</span><span>25 dB</span></div>
+<label class="row seed">Random seed<input type="number" id="seed" min="0" max="999999" required></label>
+<hr>
+<h2>Denoising</h2>
+<label>Method<select id="method"></select></label>
+<label><span id="param"></span><select id="setting"></select></label>
+<p id="description"></p>
+<button type="button" id="tune" class="primary"><svg><use href="#sliders"/></svg>Tune on validation</button>
+<button type="button" id="scores" class="link" hidden>Review validation scores</button>
+</fieldset>
+</form>
+<div class="protocol"><b>Synthetic dataset</b><span>16 training · 6 validation · 8 test</span>
+<button id="about"><svg><use href="#info"/></svg>Methods &amp; metrics</button></div>
+</aside>
+<section id="analysis">
+<div class="row heading"><h1 id="title"></h1><span class="tag">Preview trace</span></div>
+<div class="row sub"><span id="details"></span><span>1,024 Hz · 2,048 samples · 2 s</span></div>
+<div class="panel">
+<div id="stats" class="stats"></div>
+<div class="chart">
+<div class="row chart-head">
+<h2>Waveform</h2>
+<div class="legend">
+<button id="raw" aria-pressed="true">Noisy</button>
+<button id="clean" aria-pressed="true">Ground truth</button>
+<button id="output" aria-pressed="true">Output</button>
+</div>
+<select id="zoom" aria-label="Waveform time span">
+<option value="2">Full trace</option><option value="1">1 second</option><option value="0.5" selected>500 ms</option><option value="0.25">250 ms</option>
+</select>
+</div>
+<div class="plot"><canvas id="waveform" aria-label="Amplitude versus time"></canvas></div>
+<div class="row residual"><h3>Residual</h3><small>Output − ground truth</small></div>
+<div class="plot"><canvas id="residual" aria-label="Residual amplitude versus time"></canvas></div>
+<label class="row pan">Time window<input id="offset" type="range" aria-label="Window start"><output id="window"></output></label>
+</div>
+</div>
+<div class="panel chart">
+<div class="row chart-head"><h2>Spectrogram</h2>
+<div class="scale">−70<span></span>0 dB</div>
+<select id="spectrum" aria-label="Spectrogram trace">
+<option value="raw">Noisy</option><option value="clean">Ground truth</option><option value="output" selected>Output</option><option value="residual">Residual</option>
+</select></div>
+<div class="plot"><canvas id="heat" aria-label="Full trace frequency versus time, dB relative to unit magnitude"></canvas></div>
+</div>
+<div class="panel compare"><h2>Preview comparison</h2><div class="scroll" id="comparison"></div></div>
+</section>
+<section id="benchmark" hidden>
+<h1>Held-out benchmark</h1>
+<p id="scenario"></p>
+<div class="panel evaluation">
+<h2>Compare all four methods</h2>
+<p>Score the current settings on eight unseen records from the selected generator. Tune first to choose parameters using only validation data. Repeated adjustments based on test scores can bias results.</p>
+<button class="primary" id="run"><svg><use href="#bars"/></svg>Run benchmark</button>
+<div hidden id="report">
+<hr><div class="row"><h2>Test results</h2><button id="saveReport" class="outline"><svg><use href="#download"/></svg>Report JSON</button></div>
+<p>Means across eight records. The ± value is the sample standard deviation of output SNR.</p>
+<div id="results" class="scroll"></div>
+<h2>SNR by record <small>in dB</small></h2>
+<div id="records" class="scroll"></div>
+</div>
+</div>
+</section>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modal-title"></h2><form method="dialog"><button aria-label="Close">✕</button></form></div>
+<div id="docs">
+<p><b>Preview.</b> The plots show one synthetic record separate from training, validation and test. Every clean trace has unit RMS. Noise is scaled to the requested SNR. Use the waveform legend to toggle layers and the time window to inspect individual cycles.</p>
+<p><b>Training.</b> The ridge model learns from 16 pairs of noisy and clean records, using raw and clipped neighborhoods. All four methods work offline and can use future samples.</p>
+<p><b>Tuning.</b> Each method tries eight parameter values on six validation records. The highest mean SNR wins per method. Run the benchmark separately to measure performance on eight held-out records.</p>
+<p><b>SNR</b> is 10 log₁₀ of reference energy divided by squared error energy, capped at 160 dB. Gain is output minus input SNR. Higher is better.</p>
+<p><b>RMSE</b> is the root mean squared difference from the reference. <b>Spectral error</b> is the L₂ distance between one-sided FFT magnitudes divided by the reference magnitude norm, as a percentage. Lower is better for both.</p>
+<p><b>Spectrogram.</b> The full two seconds use 128-sample Hann windows at 16-sample hops. Colors show magnitude in dB relative to 1 after window normalization, clipped to −70 through 0.</p>
+</div>
+<div id="validation" class="scroll"></div>
+</dialog>
+</body>
+</html>

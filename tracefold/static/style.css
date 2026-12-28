@@ -1,0 +1,147 @@
+:root {
+  font: 14px/1.45 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --ink:#182236; --sub:#59677d; --line:#dfe4ed; --blue:#254ee8; --tint:#edf2ff;
+  --raw:#98a6bb; --clean:#df791a; --output:#254ee8; --residual:#158277;
+  --mono:"SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color:var(--ink); background:#f5f7fb;
+}
+* {box-sizing:border-box}
+[hidden],#symbols {display:none!important}
+body,h1,h2,h3,p {margin:0}
+button,input,select {font:inherit; color:inherit; accent-color:var(--blue)}
+button,select,input[type=range] {cursor:pointer}
+button {display:inline-flex; align-items:center; gap:7px; justify-content:center; border:none; background:none; padding:8px 10px; font-size:13px; font-weight:600; border-radius:7px}
+button:hover {background:#eef2f9; color:var(--blue)}
+button:disabled,fieldset:disabled {opacity:.6; cursor:wait}
+:focus-visible {outline:3px solid #83a3ff; outline-offset:2px}
+svg {width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.wrap {width:min(1320px, 93%); margin:auto}
+header {background:white; border-bottom:1px solid var(--line)}
+.mast,.brand,.row,.legend,.actions,nav,h2,.scale {display:flex; align-items:center}
+.mast {height:68px; gap:55px}
+.brand {gap:10px; font-size:21px; letter-spacing:-.9px; font-weight:750}
+nav {gap:26px; height:100%}
+nav button {height:100%; color:var(--sub); border-radius:0; border-bottom:3px solid transparent; padding:3px 4px 0; font-size:14px}
+nav button[aria-pressed=true] {color:var(--blue); border-color:currentColor}
+.actions {margin-left:auto; gap:10px}
+.outline {border:1px solid #d3dbe7; background:white; padding:8px 13px}
+.primary {background:var(--blue); color:white; padding:11px 17px}
+.primary:hover {background:#143ecc; color:white}
+#status {position:fixed; left:50%; transform:translateX(-50%); bottom:22px; z-index:2; padding:11px 20px; color:white; background:#17233b; border-radius:9px; box-shadow:0 6px 24px #15234233}
+#status:empty {display:none}
+main {display:grid; grid-template-columns:284px minmax(0,1fr); gap:30px; padding:28px 0 50px}
+.panel {background:white; border:1px solid var(--line); border-radius:13px; box-shadow:0 2px 3px #19274504}
+.panel+.panel {margin-top:17px}
+.row {justify-content:space-between; gap:12px}
+fieldset {border:0; padding:17px 21px 22px; margin:0; min-width:0}
+h2 {gap:8px; font-size:16px; letter-spacing:-.35px; font-weight:650}
+h2 svg {color:var(--blue); width:19px; height:19px}
+.icon {padding:6px; color:var(--sub)}
+label {display:block; margin-top:17px; font-size:13px; font-weight:550}
+select,input[type=number] {border:1px solid #d5dce7; background:white; border-radius:7px; padding:8px 10px; font-weight:450; font-size:14px}
+label select {display:block; width:100%; margin-top:6px; height:38px}
+select:hover,input[type=number]:hover {border-color:#9aadce}
+output {font:13px var(--mono)}
+#db {color:var(--blue); background:var(--tint); padding:3px 7px; border-radius:5px}
+input[type=range] {width:100%; height:15px; margin:10px 0 3px}
+.ends,small {font-size:12px; color:var(--sub); font-weight:400}
+.seed input {width:94px; text-align:right; font:13px var(--mono)}
+hr {border:0; border-top:1px solid var(--line); margin:22px 0}
+p {color:var(--sub); font-size:14px; line-height:1.6; margin:12px 0 20px}
+#description {font-size:13px; min-height:60px; margin-bottom:13px}
+aside .primary,aside .link {width:100%}
+.link,.protocol button {color:var(--blue); padding:7px 0 0; font-weight:500}
+.link:hover,.protocol button:hover {background:none; text-decoration:underline}
+.protocol {margin:20px 15px; color:var(--sub); display:grid; justify-items:start; font-size:13px; gap:4px}
+.protocol b {color:var(--ink)}
+h1 {font-size:28px; font-weight:670; letter-spacing:-1px; line-height:1.25}
+.heading {justify-content:start; flex-wrap:wrap}
+.tag {font-size:12px; background:#e3f3ef; color:#096858; padding:3px 9px; border-radius:6px; font-weight:550}
+.sub {color:var(--sub); margin:6px 0 19px; font-size:13px; flex-wrap:wrap; gap:4px}
+.stats {display:grid; grid-template-columns:repeat(4,1fr); padding:19px 0; border-bottom:1px solid var(--line)}
+.stats>div {padding:0 23px; color:var(--sub); font-size:13px}
+.stats>div+div {border-left:1px solid var(--line)}
+.stats b {font-size:25px; line-height:1.25; letter-spacing:-.8px; font-weight:600; color:var(--ink); display:block; margin-top:4px; font-variant-numeric:tabular-nums}
+.stats small {font-size:14px; margin-left:4px; letter-spacing:0}
+.stats .gain {color:#087b66}
+.chart,.compare,.evaluation {padding:16px 23px}
+.chart-head {margin-bottom:12px}
+.chart-head select {font-size:12px; padding:6px 8px; font-weight:500}
+.legend,.scale {margin-left:auto; gap:12px}
+.legend button {font-size:12px; font-weight:500; color:#435066; padding:6px 2px}
+.legend button:before {content:""; width:18px; border-top:2px solid var(--raw)}
+#clean:before {border-color:var(--clean); border-top-style:dashed}
+#output:before {border-color:var(--output)}
+.legend [aria-pressed=false] {opacity:.55; text-decoration:line-through}
+.plot {position:relative}
+canvas {width:100%; display:block; cursor:crosshair; height:clamp(190px,24vh,270px)}
+#residual {height:110px}
+#heat {height:193px}
+.tip {position:absolute; pointer-events:none; top:0; background:#122039ee; color:white; border-radius:6px; padding:7px 10px; white-space:pre; font:12px/1.55 var(--mono)}
+.residual {margin:10px 0 5px; justify-content:start}
+h3 {font-size:13px; font-weight:600}
+h3:before {content:""; display:inline-block; width:16px; border-top:2px solid var(--residual); vertical-align:middle; margin-right:7px}
+.pan {font-size:12px; color:var(--sub); margin:8px 0 0; white-space:nowrap}
+.pan input {margin:0; min-width:50px; accent-color:#6f829d}
+.pan output {font-size:12px}
+.scale {font:11px var(--mono); gap:6px; color:var(--sub)}
+.scale span {height:8px; width:92px; border-radius:3px; background:linear-gradient(to right,#111839,#283686,#5942b4,#a744a0,#ec6765,#ffb553,#fff5ac)}
+.scroll {overflow-x:auto}
+table {width:100%; border-collapse:collapse; font:13px var(--mono); white-space:nowrap; text-align:right; margin-top:12px}
+td,th {padding:11px 10px; border-top:1px solid var(--line)}
+th,td:first-child {font:500 13px Arial,sans-serif}
+th {font-size:12px; color:var(--sub)}
+th:first-child,td:first-child {text-align:left}
+td button {padding:0; color:var(--blue); font-weight:500}
+td button:hover {text-decoration:underline}
+.selected,.winner {background:var(--tint); color:var(--blue)}
+#report h2 {margin-top:22px}
+#report .row h2 {margin:0}
+.evaluation {padding:24px}
+dialog {border:none; width:min(94%,650px); color:var(--ink); border-radius:15px; padding:24px}
+dialog::backdrop {background:#101d355c}
+dialog p:last-child {margin-bottom:0}
+@media(max-width:1050px) {
+  .wrap {width:96%}
+  main {grid-template-columns:248px minmax(0,1fr); gap:18px}
+  .chart,.compare,fieldset {padding:15px}
+  .stats>div {padding:0 14px}
+  .legend {gap:7px}
+  .mast {gap:30px}
+}
+@media(max-width:850px) {
+  .wrap {width:93%}
+  main {grid-template-columns:minmax(0,1fr)}
+  .mast {height:auto; flex-wrap:wrap; gap:6px; padding-top:12px}
+  nav {order:3; height:44px; width:100%}
+  fieldset {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:end}
+  fieldset>.row:first-child,fieldset>h2,fieldset>hr,fieldset>button {grid-column:1/-1}
+  fieldset hr,label {margin:0}
+  .ends {display:none}
+  #description {margin:0; min-height:auto; grid-column:1/-1}
+  .protocol {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:10px 0 0}
+  .protocol button {padding:0}
+  .seed input {width:70px}
+  .seed {flex-wrap:wrap; gap:4px}
+  #scores {padding:0}
+  main {padding-top:16px}
+  section {scroll-margin:12px}
+}
+@media(max-width:570px) {
+  h1 {font-size:23px}
+  .brand {font-size:18px; gap:6px}
+  .brand img {width:27px; height:27px}
+  .actions {gap:0}
+  .actions button {font-size:12px; padding:7px}
+  .actions svg,.protocol b {display:none}
+  .chart-head {flex-wrap:wrap; gap:7px}
+  .legend,.scale {order:3; width:100%; gap:10px}
+  .stats {grid-template-columns:repeat(2,1fr); row-gap:13px; padding:14px 0}
+  .stats>div:nth-child(3) {border:none}
+  .stats b {font-size:22px}
+  .pan {flex-wrap:wrap}
+  .pan input {order:3}
+  #status {width:90%}
+  .evaluation {padding:13px}
+  label select {font-size:13px; padding:6px}
+}
